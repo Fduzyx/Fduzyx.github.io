@@ -18,4 +18,6 @@ The manually triggered GitHub Pages workflow builds for `https://yixuanzhuang.co
 
 English is served at the site root, with Simplified Chinese at `/zh-cn/`, Traditional Chinese (Taiwan) at `/zh-tw/`, and Japanese at `/ja/`. Edit all four languages together: type checking rejects missing strings, and `npm run verify:build` fails when a translated page loses a link, figure, or number found on the English page. In the copy, `|` marks an optional line break and `\n` a forced one.
 
+The root homepage opens in Traditional Chinese for visitors in Taiwan, Hong Kong and Macau, in Japanese for visitors in Japan, and in English elsewhere, based on the device time zone (`src/components/RegionalDefault.astro`). A language chosen from the menu is remembered in the browser and takes priority; links to specific pages are never redirected.
+
 Chinese and Japanese headings use small Noto Serif subsets. After changing them, build, keep the preview running, and run `npm run fonts:cjk` (or add `-- --check` to only compare), then build again.

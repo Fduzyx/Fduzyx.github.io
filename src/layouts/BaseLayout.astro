@@ -5,6 +5,7 @@ import '@fontsource-variable/manrope';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/cjk.css';
+import RegionalDefault from '../components/RegionalDefault.astro';
 import { alternates, locales, toLocale, useText } from '../i18n';
 import { withBase } from '../lib/paths';
 interface Props { title?: string; description?: string; noindex?: boolean; skipTarget?: string }
@@ -19,6 +20,7 @@ const social = new URL(withBase('images/social/og.png'), Astro.site);
 <html lang={tag}>
   <head>
     <meta charset="UTF-8" />
+    {Astro.url.pathname === withBase() && <RegionalDefault />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0a151f" />
     <meta name="description" content={description} />

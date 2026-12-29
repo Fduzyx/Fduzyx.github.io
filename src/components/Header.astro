@@ -23,7 +23,7 @@ const current = languages.find(({ code }) => code === locale)!;
     </nav>
     <details class="language-menu">
       <summary aria-label={`${t.nav.language}: ${current.label}`}><Icon name="globe" size={17} /><span>{current.label}</span></summary>
-      <ul>{languages.map(page => <li><a href={page.href} lang={page.tag} hreflang={page.tag} aria-current={page.code === locale ? 'true' : undefined}>{page.label}</a></li>)}</ul>
+      <ul>{languages.map(page => <li><a href={page.href} data-language={page.code} lang={page.tag} hreflang={page.tag} aria-current={page.code === locale ? 'true' : undefined}>{page.label}</a></li>)}</ul>
     </details>
   </div>
 </header>
@@ -54,6 +54,8 @@ const current = languages.find(({ code }) => code === locale)!;
   nav?.addEventListener('focusout', (event) => { if (event.relatedTarget instanceof Node && !nav.contains(event.relatedTarget) && event.relatedTarget !== toggle) closeMenu(); });
   const languageMenu = document.querySelector<HTMLDetailsElement>('.language-menu');
   document.addEventListener('click', event => { if (languageMenu && event.target instanceof Node && !languageMenu.contains(event.target)) languageMenu.open = false; });
+  // Remembered so that a manual choice always wins over the regional default (RegionalDefault.astro).
+  languageMenu?.querySelectorAll('a').forEach(link => ['click', 'auxclick'].forEach(type => link.addEventListener(type, () => { try { localStorage.setItem('language', link.dataset.language!); } catch {} })));
   languageMenu?.addEventListener('toggle', () => { if (languageMenu.open) closeMenu(); });
   languageMenu?.addEventListener('keydown', event => { if (event.key === 'Escape' && languageMenu.open) { languageMenu.open = false; languageMenu.querySelector('summary')?.focus(); } });
   languageMenu?.addEventListener('focusout', event => { if (event.relatedTarget instanceof Node && !languageMenu.contains(event.relatedTarget)) languageMenu.open = false; });

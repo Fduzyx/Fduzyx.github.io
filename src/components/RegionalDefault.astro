@@ -1,0 +1,21 @@
+---
+/**
+ * Root homepage only. Opens the visitor's saved language, or a default for their region:
+ * Taiwan, Hong Kong and Macau → Traditional Chinese, Japan → Japanese, everywhere else → English.
+ * The region comes from the device time zone, so no IP lookup or outside service is involved.
+ * The language menu saves the choice (Header.astro); without storage the page simply stays in English.
+ */
+import { localePath, locales } from '../i18n';
+const pages = Object.fromEntries(locales.filter(({ code }) => code !== 'en').map(({ code }) => [code, localePath(code)]));
+---
+<script is:inline define:vars={{ pages }}>
+  try {
+    const saved = localStorage.getItem('language');
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const regions = { 'Asia/Taipei': 'zh-tw', 'Asia/Hong_Kong': 'zh-tw', 'Asia/Macau': 'zh-tw', 'Asia/Macao': 'zh-tw', Hongkong: 'zh-tw', ROC: 'zh-tw', 'Asia/Tokyo': 'ja', Japan: 'ja' };
+    // Windows shares one time zone between mainland China, Hong Kong and Macau; the browser language tells them apart.
+    const sharedZone = zone === 'Asia/Shanghai' && navigator.languages.some(tag => /^zh-(?:Hant-)?(?:HK|MO)$/i.test(tag));
+    const page = pages[saved || (sharedZone ? 'zh-tw' : regions[zone])];
+    if (page) location.replace(page + location.search + location.hash);
+  } catch {}
+</script>
