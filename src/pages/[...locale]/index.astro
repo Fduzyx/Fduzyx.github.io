@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import PublicationEntry from '../../components/PublicationEntry.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import AIPractice from '../../components/AIPractice.astro';
+import { publications } from '../../data/publications';
+import { profile } from '../../data/profile';
+import { honors } from '../../data/honors';
+import Copy from '../../components/Copy.astro';
+import { localePath, localeRoutes, useText } from '../../i18n';
+import { withBase } from '../../lib/paths';
+import { getProjects } from '../../lib/research';
+export const getStaticPaths = localeRoutes;
+const { locale } = Astro.props;
+const t = useText(locale);
+const projects = await getProjects(locale);
+const highlights = ['13 / 17', '61,275', '441 / 441'];
+---
+<BaseLayout skipTarget="hero-title">
+  <main id="main-content">
+    <Hero />
+    <section id="research" class="research-section" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-heading"><h2 id="research-title">{t.home.researchTitle}</h2><span class="heading-rule"></span><span class="section-aside">{t.home.researchAside}</span></div>
+        <div class="research-grid">{projects.map(project => <ResearchCard project={project} />)}</div>
+        <dl class="research-highlights" aria-label={t.home.highlightsLabel}>{highlights.map((value, i) => <div><dt>{value}</dt><dd><Copy text={t.home.highlights[i]} /></dd></div>)}</dl>
+      </div>
+    </section>
+    <section id="publications" class="publication-section" aria-labelledby="publication-title">
+      <div class="container">
+        <div class="editorial-section-heading"><p class="eyebrow">{t.home.publicationEyebrow}</p><h2 id="publication-title">{t.home.publicationTitle}</h2></div>
+        {publications.map(publication => <PublicationEntry publication={publication} />)}
+        <figure class="conference-photo">
+          <img src={withBase('images/conference/icicm-2026.webp')} width="1600" height="901" alt={t.home.photoAlt} loading="lazy" decoding="async" />
+          <figcaption><span>{t.home.photoCaption}</span><a href={localePath(locale, 'research/accelerator/')}>{t.home.exploreStudy} <Icon name="arrow" size={18} /></a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="honors-section" aria-labelledby="honors-title">
+      <div class="container honors-layout">
+        <div class="editorial-section-heading"><p class="eyebrow">{t.home.honorsEyebrow}</p><h2 id="honors-title">{t.home.honorsTitle}</h2></div>
+        <ol class="honors-list">{honors.map((honor, i) => <li><span class="honor-year">{honor.year}</span><div><h3>{honor.url ? <a href={honor.url}><Copy text={t.honors[i].title} /><span aria-hidden="true"> ↗</span></a> : <Copy text={t.honors[i].title} />}</h3><p>{t.honors[i].context}</p></div></li>)}</ol>
+      </div>
+    </section>
+    <section id="about" class="about-section" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <p class="eyebrow">{t.home.aboutEyebrow}</p>
+          <h2 id="about-title"><Copy text={t.home.aboutTitle} /></h2>
+          {t.about.map(paragraph => <p>{paragraph}</p>)}
+          <a class="text-link" href={withBase(profile.cv)} target="_blank" rel="noopener">{t.home.readCv} <Icon name="arrow" size={20} /><span class="sr-only">{t.pdfNewTab}</span></a>
+          <AIPractice />
+        </div>
+        <aside class="education" aria-labelledby="education-title"><p class="eyebrow" id="education-title">{t.education.eyebrow}</p><h3>{t.education.institution}</h3><p class="education-degree"><Copy text={t.education.degree} /></p><p class="education-program">{t.education.program}</p><p class="education-college">{t.education.college}</p><p class="education-date">{t.education.period}</p><span class="education-location">{t.footer.location}</span></aside>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

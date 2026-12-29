@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Copy from '../../components/Copy.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { localePath, localeRoutes, useText } from '../../i18n';
+import { withBase } from '../../lib/paths';
+export const getStaticPaths = localeRoutes;
+const { locale } = Astro.props;
+const text = useText(locale);
+const t = text.credits;
+const model2gds = 'https://github.com/sscs-ose/sscs-ose-code-a-chip.github.io/blob/b55af6eeb409208bde8538a345e77af40c1342cc/ISSCC27/submitted_notebooks/Model2GDS/';
+const observer = 'https://github.com/accel-sim/gpgpu-sim_distribution/blob/2beb8a461c50918caa2475b9c2075a1a73ec8934/';
+const links = {
+  icicm: withBase('licenses/icicm-materials/README.txt'),
+  notebook: `${model2gds}Model2GDS.ipynb`,
+  cycle: `${model2gds}figures/final/cycle_agreement.png`,
+  coverage: `${model2gds}figures/final/functional_coverage.png`,
+  wavefront: `${model2gds}figures/final/token_wavefront.png`,
+  script: `${model2gds}scripts/reproduce_figures.py`,
+  routing2: withBase('images/research/evidence/model2gds-routing-2x2-original.png'),
+  routing4: withBase('images/research/evidence/model2gds-routing-4x4-original.png'),
+  metrics: `${model2gds}supplement/physical20/metrics.json`,
+  license: withBase('licenses/model2gds/LICENSE.txt'),
+  notice: withBase('licenses/model2gds/NOTICE.txt'),
+  sky130: withBase('licenses/model2gds/sky130_fd_sc_hd-LICENSE.txt'),
+  openpdks: withBase('licenses/model2gds/open_pdks-LICENSE.txt'),
+  modifications: withBase('licenses/model2gds/WEBSITE-MODIFICATIONS.txt'),
+  cache: `${observer}src/gpgpu-sim/gpu-cache.cc#L2006`,
+  observer: `${observer}doc/l2-cache-observer.md`,
+  pull: 'https://github.com/accel-sim/gpgpu-sim_distribution/pull/151',
+  cachelicense: withBase('licenses/gpu-observer/gpu-cache-BSD-3-Clause.txt'),
+  copyright: withBase('licenses/gpu-observer/COPYRIGHT.txt'),
+  record: withBase('licenses/gpu-observer/SOURCE.txt'),
+  newsreader: withBase('licenses/fonts/newsreader-OFL.txt'),
+  manrope: withBase('licenses/fonts/manrope-OFL.txt'),
+  noto: withBase('licenses/fonts/noto-serif-cjk-OFL.txt'),
+};
+---
+<BaseLayout title={`${t.title}${text.meta.titleSuffix}`} description={t.description}>
+  <Header /><main id="main-content" class="container utility-page"><p class="eyebrow">{t.eyebrow}</p><h1>{t.title}</h1><div class="project-prose">
+  <h2>{t.imageryTitle}</h2>
+  <p>{t.imagery}</p>
+
+  <h2>ICICM 2026</h2>
+  <p>{t.icicm}</p>
+  <p><Copy text={t.icicmLinks} links={links} /></p>
+
+  <h2>{t.modelTitle}</h2>
+  <p><Copy text={t.model} links={links} /></p>
+  <ul>{t.modelItems.map(item => <li><Copy text={item} links={links} /></li>)}</ul>
+  <p>{t.modelLicense}</p>
+  <p><Copy text={t.modelLinks} links={links} /></p>
+
+  <h2>{t.gpuTitle}</h2>
+  <p><Copy text={t.gpu} links={links} /></p>
+  <p><Copy text={t.gpuLinks} links={links} /></p>
+
+  <h2>{t.typeTitle}</h2><p>{t.type}</p><p>{t.typeCjk}</p><p><Copy text={t.typeLinks} links={links} /></p>
+  </div><a class="text-link" href={localePath(locale)}>{t.back} <span aria-hidden="true">→</span></a></main><Footer />
+</BaseLayout>

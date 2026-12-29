@@ -9,6 +9,7 @@ export default defineConfig({
   base,
   output: 'static',
   trailingSlash: 'always',
+  i18n: { locales: ['en', 'zh-cn', 'zh-tw', 'ja'], defaultLocale: 'en', routing: { prefixDefaultLocale: false } },
   build: { inlineStylesheets: 'never' },
   devToolbar: { enabled: false },
 });

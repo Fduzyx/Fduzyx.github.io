@@ -1,0 +1,11 @@
+---
+/** Renders a dictionary string with its inline marks (see src/i18n/en.ts). */
+interface Props { text: string; links?: Record<string, string> }
+const { text, links = {} } = Astro.props;
+const parts = text.split(/(\[[^\]]+\]\(\w+\)|\*[^*]+\*|\n|\|)/).filter(Boolean).map(value => {
+  const link = value.match(/^\[([^\]]+)\]\((\w+)\)$/);
+  if (link && !links[link[2]]) throw new Error(`Missing link target: ${link[2]}`);
+  return link ? { label: link[1], href: links[link[2]] } : { value };
+});
+---
+{parts.map(({ value = '', label, href }) => href ? <a href={href}>{label}</a> : value === '\n' ? <br /> : value === '|' ? <wbr /> : value.startsWith('*') ? <em>{value.slice(1, -1)}</em> : value)}

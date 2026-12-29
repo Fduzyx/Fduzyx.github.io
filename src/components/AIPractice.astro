@@ -1,32 +1,31 @@
 ---
+import { useText } from '../i18n';
 import { profile } from '../data/profile';
 const { aiPractice } = profile;
 const { claudeCode } = aiPractice;
+const text = useText(Astro.currentLocale);
+const t = text.ai;
 ---
 <section class="ai-practice" aria-labelledby="ai-practice-title">
-  <h3 class="eyebrow" id="ai-practice-title">Working with AI</h3>
-  <p class="ai-practice-copy">{aiPractice.description}</p>
+  <h3 class="eyebrow" id="ai-practice-title">{t.eyebrow}</h3>
+  <p class="ai-practice-copy">{t.description}</p>
   <dl class="ai-practice-stats">
-    {aiPractice.stats.map(stat => (
-      <div>
-        <dt>{stat.label}</dt>
-        <dd>{stat.value}<span class="sr-only">{stat.expansion}</span></dd>
-      </div>
-    ))}
+    <div><dt>{t.tokensLabel}</dt><dd>{t.tokensValue}<span class="sr-only">{t.tokensExpansion}</span></dd></div>
+    <div><dt>{t.skillsLabel}</dt><dd>{aiPractice.skills}</dd></div>
   </dl>
   <div class="ai-practice-meta">
     <a class="text-link" href={aiPractice.url} target="_blank" rel="noopener noreferrer">
-      View my Codex activity <span aria-hidden="true">↗</span>
-      <span class="sr-only"> (opens in a new tab)</span>
+      {t.codexLink} <span aria-hidden="true">↗</span>
+      <span class="sr-only">{text.newTab}</span>
     </a>
-    <p>Profile snapshot · <time datetime={aiPractice.snapshotDate}>{aiPractice.snapshotLabel}</time></p>
+    <p>{t.snapshot} · <time datetime={aiPractice.snapshotDate}>{t.snapshotDate}</time></p>
   </div>
   <div class="ai-practice-claude">
     <h4>{claudeCode.title}</h4>
-    <img src={claudeCode.badge} alt="Total tokens used with Claude Code, updated automatically by Tokscale" height="20" loading="lazy" decoding="async" onerror="this.hidden = true" />
+    <img src={claudeCode.badge} alt={t.claudeAlt} width="115" height="20" loading="lazy" decoding="async" onerror="this.hidden = true" />
     <a class="text-link" href={claudeCode.url} target="_blank" rel="noopener noreferrer">
-      View my Claude Code activity <span aria-hidden="true">↗</span>
-      <span class="sr-only"> (opens in a new tab)</span>
+      {t.claudeLink} <span aria-hidden="true">↗</span>
+      <span class="sr-only">{text.newTab}</span>
     </a>
   </div>
 </section>

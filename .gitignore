@@ -18,6 +18,8 @@
 !/.github/workflows/deploy.yml
 /scripts/*
 !/scripts/verify-build.mjs
+!/scripts/verify-i18n.mjs
+!/scripts/subset-cjk-fonts.mjs
 !/scripts/browser-utils.mjs
 !/scripts/browser-qa.mjs
 !/scripts/base-smoke.mjs

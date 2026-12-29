@@ -8,7 +8,8 @@ assert.equal(await hash('public/Yixuan_Zhuang_CV.pdf'), approvedCvHash, 'The pub
 assert.equal(await hash('dist/Yixuan_Zhuang_CV.pdf'), approvedCvHash, 'The built CV must match the approved original SHA-256');
 const base = `/${(process.env.BASE_PATH || '').replace(/^\/+|\/+$/g, '')}/`.replace('//', '/');
 const site = new URL(process.env.SITE_URL || 'https://yixuanzhuang.com').origin;
-const paths = ['', 'research/accelerator/', 'research/gpu-simulation/', 'research/model2gds/', 'credits/'];
+const paths = ['', 'zh-cn/', 'zh-tw/', 'ja/'].flatMap(locale =>
+  ['', 'research/accelerator/', 'research/gpu-simulation/', 'research/model2gds/', 'credits/'].map(path => locale + path));
 const pages = [];
 for (const path of paths) {
   const html = await readFile(join('dist', path, 'index.html'), 'utf8');

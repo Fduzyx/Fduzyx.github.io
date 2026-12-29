@@ -1,25 +1,27 @@
 ---
+import { fill, useText } from '../i18n';
 import Icon from './Icon.astro';
 interface Props { email: string; placement?: 'hero' | 'footer' }
 const { email, placement = 'hero' } = Astro.props;
 const inputId = `email-address-${placement}`;
+const t = useText(Astro.currentLocale).email;
 ---
-<div class:list={['email-contact', `email-contact--${placement}`]} data-email-contact data-email={email} role="group" aria-label="Email contact">
+<div class:list={['email-contact', `email-contact--${placement}`]} data-email-contact data-email={email} data-copy={t.copy} data-copied-label={t.copied} data-copied-status={t.copiedStatus} data-failed-status={t.failedStatus} role="group" aria-label={t.group}>
   {placement === 'footer' && <span class="email-address">{email}</span>}
   <div class="email-actions">
-    <a class="email-write" href={`mailto:${email}`} title="Open your email app"><Icon name="mail" size={20} /><span>Write email</span></a>
-    <button class="email-copy" type="button" data-copy-email title={`Copy ${email}`} disabled>
+    <a class="email-write" href={`mailto:${email}`} title={t.open}><Icon name="mail" size={20} /><span>{t.write}</span></a>
+    <button class="email-copy" type="button" data-copy-email title={fill(t.copyTitle, { email })} disabled>
       <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2" /><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" /></svg>
       <svg class="copied-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
-      <span data-copy-label>Copy email</span>
+      <span data-copy-label>{t.copy}</span>
     </button>
   </div>
   <span class="sr-only" data-email-status role="status" aria-live="polite" aria-atomic="true"></span>
   <div class="email-fallback" data-email-fallback hidden>
-    <button class="email-dismiss" type="button" data-dismiss-email aria-label="Close copy help"><span aria-hidden="true">×</span></button>
-    <label for={inputId}>Copy email manually</label>
+    <button class="email-dismiss" type="button" data-dismiss-email aria-label={t.dismiss}><span aria-hidden="true">×</span></button>
+    <label for={inputId}>{t.manual}</label>
     <input id={inputId} type="text" value={email} readonly spellcheck="false" aria-describedby={`${inputId}-help`} />
-    <p id={`${inputId}-help`}>Select the address and copy it. On a touch screen, press and hold.</p>
+    <p id={`${inputId}-help`}>{t.help}</p>
   </div>
   <noscript><p class="email-no-script">Copy this address: <span>{email}</span></p></noscript>
 </div>
@@ -96,15 +98,15 @@ const inputId = `email-address-${placement}`;
         if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
         await navigator.clipboard.writeText(email);
         closeFallback();
-        label.textContent = 'Copied';
+        label.textContent = contact.dataset.copiedLabel!;
         copy.dataset.copied = 'true';
-        status.textContent = 'Email copied to clipboard.';
-        resetTimer = setTimeout(() => { label.textContent = 'Copy email'; delete copy.dataset.copied; }, 5000);
+        status.textContent = contact.dataset.copiedStatus!;
+        resetTimer = setTimeout(() => { label.textContent = contact.dataset.copy!; delete copy.dataset.copied; }, 5000);
       } catch {
-        label.textContent = 'Copy email';
+        label.textContent = contact.dataset.copy!;
         delete copy.dataset.copied;
         fallback.hidden = false;
-        status.textContent = 'Automatic copying is unavailable. Select the email address and copy it manually.';
+        status.textContent = contact.dataset.failedStatus!;
         input.focus({ preventScroll: true });
         input.select();
       } finally {

@@ -1,9 +1,12 @@
 ---
 import { gridOutcomes } from '../../data/accelerator';
+import { useText } from '../../i18n';
 import { withBase } from '../../lib/paths';
+import Copy from '../Copy.astro';
+const t = useText(Astro.currentLocale).accelerator;
 ---
 <figure class="read-grid" aria-labelledby="grid-caption">
-  <div class="grid-chart-heading"><h3>Read-check failures by buffer capacity</h3><span>153 configurations per capacity</span></div>
+  <div class="grid-chart-heading"><h3><Copy text={t.gridTitle} /></h3><span>{t.gridPer}</span></div>
   <div class="grid-chart">
     <div class="grid-ticks" aria-hidden="true">{[153, 102, 51, 0].map(value => <span>{value}</span>)}</div>
     <div class="grid-chart-area">
@@ -14,12 +17,12 @@ import { withBase } from '../../lib/paths';
             <svg viewBox="0 0 100 153" preserveAspectRatio="none" aria-hidden="true"><rect x="20" y={153 - row.failures} width="60" height={row.failures} /></svg>
             <span class="grid-count" style={`bottom: calc(${row.failures / 153 * 100}% + 8px)`}>{row.failures}<small> / {row.total}</small></span>
           </div>
-          <span class="grid-capacity">{row.bufferKiWords}</span><span class="grid-capacity-note">{row.control ? 'control' : 'Ki words'}</span>
+          <span class="grid-capacity">{row.bufferKiWords}</span><span class="grid-capacity-note">{row.control ? t.gridControl : t.kiWords}</span>
         </li>)}
       </ol>
     </div>
   </div>
-  <figcaption id="grid-caption">Buffer capacity <em>S</em> is measured per operand. Each capacity combines 17 layer shapes, three dataflows, and bandwidths of 1, 4, and 16 words/cycle.
-    <a class="figure-open" href={withBase('images/research/icicm/grid-results-333of459-original.png')} target="_blank" rel="noopener">Original result chart · slide 5 <span aria-hidden="true">↗</span></a>
+  <figcaption id="grid-caption"><Copy text={t.gridCaption} />
+    <a class="figure-open" href={withBase('images/research/icicm/grid-results-333of459-original.png')} target="_blank" rel="noopener">{t.gridOriginal} <span aria-hidden="true">↗</span></a>
   </figcaption>
 </figure>

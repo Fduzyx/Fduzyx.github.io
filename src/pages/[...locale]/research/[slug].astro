@@ -1,0 +1,54 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import Icon from '../../../components/Icon.astro';
+import AcceleratorStudy from '../../../components/research/AcceleratorStudy.astro';
+import GpuStudy from '../../../components/research/GpuStudy.astro';
+import ModelStudy from '../../../components/research/ModelStudy.astro';
+import FigureViewer from '../../../components/research/FigureViewer.astro';
+import '../../../styles/case-study.css';
+import Copy from '../../../components/Copy.astro';
+import { localePath, localeRoutes, plain, useText } from '../../../i18n';
+import { withBase } from '../../../lib/paths';
+import { getProjects, projectSlug } from '../../../lib/research';
+export async function getStaticPaths() {
+  return (await Promise.all(localeRoutes().map(async ({ params, props }) =>
+    (await getProjects(props.locale)).map(project => ({ params: { ...params, slug: projectSlug(project) }, props: { ...props, project } }))))).flat();
+}
+const { project, locale } = Astro.props;
+const t = useText(locale);
+const slug = projectSlug(project);
+const p = project.data;
+const { Content } = await render(project);
+const others = (await getProjects(locale)).filter(item => item.id !== project.id);
+const resources = p.resources.filter(resource => slug === 'accelerator' ? !/^https:\/\/krz\.engineer\/(news|publications)\//.test(resource.url) : !resource.url.includes('/pull/'));
+---
+<BaseLayout title={`${plain(p.title)}${t.meta.titleSuffix}`} description={p.description}>
+  <Header />
+  <main id="main-content" class:list={['case-study', `case-${slug}`]}>
+    <section class="case-hero">
+      <div class="case-container">
+        <a class="back-link" href={`${localePath(locale)}#research`}><Icon name="back" size={18} /> {t.research.all}</a>
+        <div class="case-hero-grid">
+          <div class="case-hero-copy"><p class="eyebrow"><span class="case-sequence">{t.research.sequence} {String(p.order).padStart(2, '0')}</span><span aria-hidden="true">/</span><span>{p.year}</span></p><h1><Copy text={p.heroTitle} /></h1><p class="case-project-name">{p.title}</p></div>
+          <div class="case-hero-visual">
+            {slug === 'accelerator' && <div class="hero-measure"><span class="measure-label">{t.accelerator.heroLabel}</span><strong>13<span class="measure-denominator"> / 17</span></strong><span class="measure-unit"><Copy text={t.accelerator.heroUnit} /></span></div>}
+            {slug === 'gpu-simulation' && <div class="hero-measure"><span class="measure-label">{t.gpu.heroLabel}</span><strong>61,275</strong><span class="measure-unit"><Copy text={t.gpu.heroUnit} /></span></div>}
+            {slug === 'model2gds' && <figure class="hero-routing"><img src={withBase('images/research/evidence/model2gds-routing-4x4.webp')} width="880" height="894" alt={t.model2gds.heroAlt} fetchpriority="high" /><figcaption>{t.model2gds.heroCaption}</figcaption></figure>}
+          </div>
+        </div>
+        <dl class="case-facts"><div><dt>{t.research.context}</dt><dd>{p.category}</dd></div><div><dt>{t.research.contribution}</dt><dd>{p.role}</dd></div><div><dt>{t.research.focus}</dt><dd>{p.tags.join(' · ')}</dd></div></dl>
+      </div>
+    </section>
+    <div class="case-container case-opening"><p class="eyebrow">{t.research.overview}</p><div class="case-overview"><Content /></div><nav class="case-contents" aria-label={t.research.contents}>{p.sections.map((s, i) => <a href={`#${s.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{(t.research.sections as Record<string, string>)[s.id]}</a>)}</nav></div>
+    {slug === 'accelerator' && <AcceleratorStudy project={project} />}
+    {slug === 'gpu-simulation' && <GpuStudy project={project} />}
+    {slug === 'model2gds' && <ModelStudy project={project} />}
+    {resources.length > 0 && <section class="case-container case-resources" aria-labelledby="resources-title"><h2 id="resources-title">{t.research.further}</h2><ul>{resources.map(resource => <li><a href={resource.url}>{resource.title}<span aria-hidden="true">↗</span></a></li>)}</ul></section>}
+    <nav class="case-container more-research" aria-label={t.research.more}><p class="eyebrow">{t.research.continue}</p><div>{others.map(other => <a href={localePath(locale, `research/${projectSlug(other)}/`)}><span>{String(other.data.order).padStart(2, '0')}</span><h2><Copy text={other.data.cardTitle} /></h2><Icon name="arrow" size={22} /></a>)}</div></nav>
+  </main>
+  <Footer />
+  {slug !== 'gpu-simulation' && <FigureViewer />}
+</BaseLayout>

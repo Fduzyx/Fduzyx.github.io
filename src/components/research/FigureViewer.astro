@@ -1,7 +1,11 @@
-<dialog class="figure-viewer" aria-labelledby="figure-viewer-title">
-  <div class="viewer-toolbar"><p id="figure-viewer-title"></p><button type="button" data-viewer-zoom aria-pressed="false">Zoom in</button><button type="button" data-viewer-close aria-label="Close figure">×</button></div>
-  <div class="viewer-canvas" tabindex="0" role="region" aria-label="Figure image. Scroll to explore when zoomed."><img alt="" /></div>
-  <p class="viewer-help">Use Zoom in to inspect labels and details. Scroll or swipe to move around the image.</p>
+---
+import { useText } from '../../i18n';
+const t = useText(Astro.currentLocale).figure;
+---
+<dialog class="figure-viewer" data-zoom-in={t.zoomIn} data-fit={t.fit} data-fallback={t.fallback} aria-labelledby="figure-viewer-title">
+  <div class="viewer-toolbar"><p id="figure-viewer-title"></p><button type="button" data-viewer-zoom aria-pressed="false">{t.zoomIn}</button><button type="button" data-viewer-close aria-label={t.close}>×</button></div>
+  <div class="viewer-canvas" tabindex="0" role="region" aria-label={t.region}><img alt="" /></div>
+  <p class="viewer-help">{t.help}</p>
 </dialog>
 <style>
   .figure-viewer { width: min(1200px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 18px; border: 1px solid #6c777c; background: #0a151f; color: #f3f1ed; box-shadow: 0 20px 80px #0007; }
@@ -30,19 +34,19 @@
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         trigger = link;
-        title.textContent = link.dataset.figureLabel || 'Research figure';
+        title.textContent = link.dataset.figureLabel || viewer.dataset.fallback!;
         figure.alt = link.querySelector('img')?.alt || title.textContent;
         figure.src = link.href;
         canvas.classList.remove('is-zoomed');
         zoom.setAttribute('aria-pressed', 'false');
-        zoom.textContent = 'Zoom in';
+        zoom.textContent = viewer.dataset.zoomIn!;
         viewer.showModal();
       });
     });
     zoom.addEventListener('click', () => {
       const expanded = canvas.classList.toggle('is-zoomed');
       zoom.setAttribute('aria-pressed', String(expanded));
-      zoom.textContent = expanded ? 'Fit image' : 'Zoom in';
+      zoom.textContent = (expanded ? viewer.dataset.fit : viewer.dataset.zoomIn)!;
       canvas.scrollTo(0, 0);
     });
     viewer.querySelector('[data-viewer-close]')?.addEventListener('click', () => viewer.close());

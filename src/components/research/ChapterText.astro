@@ -1,9 +1,12 @@
 ---
+import { useText } from '../../i18n';
+import Copy from '../Copy.astro';
 interface Props { section: { id: string; title: string; paragraphs: string[] }; number: string }
 const { section, number } = Astro.props;
+const labels: Record<string, string> = useText(Astro.currentLocale).research.sections;
 ---
 <div class="chapter-copy">
-  <p class="eyebrow chapter-number">{number} <span aria-hidden="true">/</span> {section.id}</p>
-  <h2 id={section.id}>{section.title}</h2>
+  <p class="eyebrow chapter-number">{number} <span aria-hidden="true">/</span> {labels[section.id]}</p>
+  <h2 id={section.id}><Copy text={section.title} /></h2>
   {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
 </div>
