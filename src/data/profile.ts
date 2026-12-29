@@ -17,14 +17,20 @@ export const profile = {
   aboutParagraphs,
   // Public profile snapshot supplied by the owner; update the figures and date together.
   aiPractice: {
-    description: 'I use Codex extensively to build, test, and refine software.',
+    description: 'I use Codex and Claude Code extensively to build, test, and refine software.',
     url: 'https://chatgpt.com/u/yixuanzhuang',
-    snapshotDate: '2026-11',
-    snapshotLabel: 'November 2026',
+    snapshotDate: '2026-12',
+    snapshotLabel: 'December 2026',
     stats: [
-      { value: '12.31B', label: 'total tokens', expansion: ' (12.31 billion)' },
+      { value: '23.9B', label: 'total Codex tokens', expansion: ' (23.9 billion)' },
       { value: '60', label: 'Codex skills explored', expansion: '' },
     ],
+    // The badge updates itself from Tokscale; it counts Claude Code only and is never added to Codex.
+    claudeCode: {
+      title: 'Claude Code',
+      url: 'https://tokscale.ai/u/Fduzyx',
+      badge: 'https://tokscale.ai/api/badge/Fduzyx/svg?metric=tokens&compact=1&label=Claude%20Code',
+    },
   },
   education: {
     institution: 'Fudan University',

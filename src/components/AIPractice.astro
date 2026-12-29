@@ -1,6 +1,7 @@
 ---
 import { profile } from '../data/profile';
 const { aiPractice } = profile;
+const { claudeCode } = aiPractice;
 ---
 <section class="ai-practice" aria-labelledby="ai-practice-title">
   <h3 class="eyebrow" id="ai-practice-title">Working with AI</h3>
@@ -20,6 +21,14 @@ const { aiPractice } = profile;
     </a>
     <p>Profile snapshot · <time datetime={aiPractice.snapshotDate}>{aiPractice.snapshotLabel}</time></p>
   </div>
+  <div class="ai-practice-claude">
+    <h4>{claudeCode.title}</h4>
+    <img src={claudeCode.badge} alt="Total tokens used with Claude Code, updated automatically by Tokscale" height="20" loading="lazy" decoding="async" onerror="this.hidden = true" />
+    <a class="text-link" href={claudeCode.url} target="_blank" rel="noopener noreferrer">
+      View my Claude Code activity <span aria-hidden="true">↗</span>
+      <span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  </div>
 </section>
 
 <style>
@@ -33,6 +42,11 @@ const { aiPractice } = profile;
   .ai-practice-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; }
   .ai-practice-meta .text-link { min-height: 44px; padding-block: 9px; margin: 0; gap: 10px; }
   .ai-practice-meta p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .ai-practice-claude { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin-top: 28px; }
+  .ai-practice-claude h4 { flex-basis: 100%; margin: 0; font: 22px/1.3 var(--serif); }
+  .ai-practice-claude img { width: auto; height: 20px; }
+  .ai-practice-claude img[hidden] { display: none; }
+  .ai-practice-claude .text-link { min-height: 44px; padding-block: 9px; margin: 0; gap: 10px; }
   @media (max-width: 400px) {
     .ai-practice-stats { column-gap: 26px; }
   }
